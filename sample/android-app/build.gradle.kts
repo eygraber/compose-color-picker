@@ -8,7 +8,11 @@ plugins {
 android {
   namespace = "com.eygraber.compose.colorpicker.sample"
 
-  compileSdk = libs.versions.android.sdk.compile.get().toInt()
+  compileSdk {
+    version = release(libs.versions.android.sdk.compile.get().toInt()) {
+      minorApiLevel = libs.versions.android.sdk.compileMinor.get().toInt()
+    }
+  }
 
   defaultConfig {
     applicationId = "com.eygraber.compose.colorpicker.sample"
