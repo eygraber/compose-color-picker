@@ -21,6 +21,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -153,26 +154,28 @@ private fun ColumnScope.Controls(
     ) {
       Text(text = "Alpha: ${alpha.toFixedDecimalCount(1)}")
 
+      val alphaSliderState = rememberSliderState(value = alpha)
+      alphaSliderState.value = alpha
+
       Slider(
-        value = alpha,
+        state = alphaSliderState,
         onValueChange = {
           onAlphaChange(it)
         },
-        valueRange = 0F..1F,
-        steps = 0,
         colors = SliderDefaults.colors(thumbColor = selectedColor, activeTrackColor = selectedColor),
         modifier = Modifier.width(200.dp),
       )
 
       Text(text = "Brightness: ${brightness.toFixedDecimalCount(1)}")
 
+      val brightnessSliderState = rememberSliderState(value = brightness)
+      brightnessSliderState.value = brightness
+
       Slider(
-        value = brightness,
+        state = brightnessSliderState,
         onValueChange = {
           onBrightnessChange(it)
         },
-        valueRange = 0F..1F,
-        steps = 0,
         colors = SliderDefaults.colors(thumbColor = selectedColor, activeTrackColor = selectedColor),
         modifier = Modifier.width(200.dp),
       )
